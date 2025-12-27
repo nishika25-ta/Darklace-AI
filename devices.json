@@ -1,0 +1,485 @@
+[
+  {
+    "index": 0,
+    "name": "Microsoft Sound Mapper - Input",
+    "maxInputChannels": 2,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 1,
+    "name": "Headset (J206)",
+    "maxInputChannels": 1,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 2,
+    "name": "CABLE Output (VB-Audio Virtual ",
+    "maxInputChannels": 16,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 3,
+    "name": "Stereo Mix (Realtek(R) Audio)",
+    "maxInputChannels": 2,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 4,
+    "name": "Microphone Array (Intel\u00c2\u00ae Smart ",
+    "maxInputChannels": 6,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 5,
+    "name": "Microphone (Steam Streaming Mic",
+    "maxInputChannels": 8,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 6,
+    "name": "Microsoft Sound Mapper - Output",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 7,
+    "name": "Headphones (J206)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 8,
+    "name": "Speakers (Realtek(R) Audio)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 8,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 9,
+    "name": "CABLE In 16ch (VB-Audio Virtual",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 16,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 10,
+    "name": "Speakers (Steam Streaming Micro",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 8,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 11,
+    "name": "Speakers (Steam Streaming Speak",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 8,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 12,
+    "name": "CABLE Input (VB-Audio Virtual C",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 16,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 13,
+    "name": "Primary Sound Capture Driver",
+    "maxInputChannels": 2,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 14,
+    "name": "Headset (J206)",
+    "maxInputChannels": 1,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 15,
+    "name": "CABLE Output (VB-Audio Virtual Cable)",
+    "maxInputChannels": 16,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 16,
+    "name": "Stereo Mix (Realtek(R) Audio)",
+    "maxInputChannels": 2,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 17,
+    "name": "Microphone Array (Intel\u00c2\u00ae Smart Sound Technology for Digital Microphones)",
+    "maxInputChannels": 6,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 18,
+    "name": "Microphone (Steam Streaming Microphone)",
+    "maxInputChannels": 8,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 19,
+    "name": "Primary Sound Driver",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 20,
+    "name": "Headphones (J206)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 21,
+    "name": "Speakers (Realtek(R) Audio)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 8,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 22,
+    "name": "CABLE In 16ch (VB-Audio Virtual Cable)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 16,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 23,
+    "name": "Speakers (Steam Streaming Microphone)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 8,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 24,
+    "name": "Speakers (Steam Streaming Speakers)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 8,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 25,
+    "name": "CABLE Input (VB-Audio Virtual Cable)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 16,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 26,
+    "name": "Speakers (Realtek(R) Audio)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 27,
+    "name": "CABLE In 16ch (VB-Audio Virtual Cable)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 28,
+    "name": "Speakers (Steam Streaming Microphone)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 29,
+    "name": "Speakers (Steam Streaming Speakers)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 30,
+    "name": "CABLE Input (VB-Audio Virtual Cable)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 31,
+    "name": "Headphones (J206)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 32,
+    "name": "CABLE Output (VB-Audio Virtual Cable)",
+    "maxInputChannels": 2,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 33,
+    "name": "Stereo Mix (Realtek(R) Audio)",
+    "maxInputChannels": 2,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 34,
+    "name": "Headset (J206)",
+    "maxInputChannels": 1,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 16000.0
+  },
+  {
+    "index": 35,
+    "name": "Microphone Array (Intel\u00c2\u00ae Smart Sound Technology for Digital Microphones)",
+    "maxInputChannels": 4,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 36,
+    "name": "Microphone (Steam Streaming Microphone)",
+    "maxInputChannels": 1,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 37,
+    "name": "Speakers 1 (Realtek HD Audio output with SST)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 38,
+    "name": "Speakers 2 (Realtek HD Audio output with SST)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 8,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 39,
+    "name": "PC Speaker (Realtek HD Audio output with SST)",
+    "maxInputChannels": 2,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 40,
+    "name": "Headphones 1 (Realtek HD Audio 2nd output with SST)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 41,
+    "name": "Headphones 2 (Realtek HD Audio 2nd output with SST)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 8,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 42,
+    "name": "PC Speaker (Realtek HD Audio 2nd output with SST)",
+    "maxInputChannels": 2,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 43,
+    "name": "Stereo Mix (Realtek HD Audio Stereo input)",
+    "maxInputChannels": 2,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 44,
+    "name": "Microphone (Realtek HD Audio Mic input)",
+    "maxInputChannels": 2,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 45,
+    "name": "Headphones ()",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 46,
+    "name": "Headset (@System32\\drivers\\bthhfenum.sys,#2;%1 Hands-Free%0\r\n;(Moondrop Space Travel))",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 1,
+    "defaultSampleRate": 8000.0
+  },
+  {
+    "index": 47,
+    "name": "Headset (@System32\\drivers\\bthhfenum.sys,#2;%1 Hands-Free%0\r\n;(Moondrop Space Travel))",
+    "maxInputChannels": 1,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 8000.0
+  },
+  {
+    "index": 48,
+    "name": "Speakers ()",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 49,
+    "name": "Output (@System32\\drivers\\bthhfenum.sys,#4;%1 Hands-Free HF Audio%0\r\n;(isaac))",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 1,
+    "defaultSampleRate": 8000.0
+  },
+  {
+    "index": 50,
+    "name": "Input (@System32\\drivers\\bthhfenum.sys,#4;%1 Hands-Free HF Audio%0\r\n;(isaac))",
+    "maxInputChannels": 1,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 8000.0
+  },
+  {
+    "index": 51,
+    "name": "Microphone (Steam Streaming Microphone Wave)",
+    "maxInputChannels": 8,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 52,
+    "name": "Speakers (Steam Streaming Microphone Wave)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 8,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 53,
+    "name": "Microphone Array 1 ()",
+    "maxInputChannels": 4,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 54,
+    "name": "Microphone Array 2 ()",
+    "maxInputChannels": 4,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 48000.0
+  },
+  {
+    "index": 55,
+    "name": "Microphone Array 3 ()",
+    "maxInputChannels": 6,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 16000.0
+  },
+  {
+    "index": 56,
+    "name": "Microphone Array 4 ()",
+    "maxInputChannels": 6,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 16000.0
+  },
+  {
+    "index": 57,
+    "name": "Speakers ()",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 58,
+    "name": "Input ()",
+    "maxInputChannels": 2,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 59,
+    "name": "Input (Steam Streaming Speakers Wave)",
+    "maxInputChannels": 8,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 60,
+    "name": "Speakers (Steam Streaming Speakers Wave)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 8,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 61,
+    "name": "Headset Earphone (@System32\\drivers\\bthhfenum.sys,#2;%1 Hands-Free%0\r\n;(realme Pocket Speaker))",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 1,
+    "defaultSampleRate": 8000.0
+  },
+  {
+    "index": 62,
+    "name": "Headset Microphone (@System32\\drivers\\bthhfenum.sys,#2;%1 Hands-Free%0\r\n;(realme Pocket Speaker))",
+    "maxInputChannels": 1,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 8000.0
+  },
+  {
+    "index": 63,
+    "name": "Headset (@System32\\drivers\\bthhfenum.sys,#2;%1 Hands-Free%0\r\n;(J206))",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 1,
+    "defaultSampleRate": 16000.0
+  },
+  {
+    "index": 64,
+    "name": "Headset (@System32\\drivers\\bthhfenum.sys,#2;%1 Hands-Free%0\r\n;(J206))",
+    "maxInputChannels": 1,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 16000.0
+  },
+  {
+    "index": 65,
+    "name": "Headphones ()",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 2,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 66,
+    "name": "CABLE Output (VB-Audio Point)",
+    "maxInputChannels": 16,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 67,
+    "name": "Output (VB-Audio Point)",
+    "maxInputChannels": 0,
+    "maxOutputChannels": 16,
+    "defaultSampleRate": 44100.0
+  },
+  {
+    "index": 68,
+    "name": "Input (VB-Audio Point)",
+    "maxInputChannels": 16,
+    "maxOutputChannels": 0,
+    "defaultSampleRate": 44100.0
+  }
+]
