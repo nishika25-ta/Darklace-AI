@@ -1,31 +1,44 @@
+const path = require('path');
 const { app, BrowserWindow, screen } = require('electron');
 
+const WINDOW_WIDTH = 420;
+const WINDOW_HEIGHT = 640;
+const EDGE_MARGIN = 20;
+
 function createWindow() {
-    const { width, height } = screen.getPrimaryDisplay().workAreaSize;
+    const { width } = screen.getPrimaryDisplay().workAreaSize;
 
     const win = new BrowserWindow({
-        width: 400,
-        height: 600,
-        x: width - 420, // Position on the right side
+        width: WINDOW_WIDTH,
+        height: WINDOW_HEIGHT,
+        minWidth: 360,
+        minHeight: 480,
+        x: width - WINDOW_WIDTH - EDGE_MARGIN, // right side of the screen
         y: 100,
-        transparent: true, // Key for "Cluely" look
-        frame: false,      // No window border
-        alwaysOnTop: true, // Floats over Zoom
+        transparent: true, // the page draws its own rounded panel
+        frame: false,      // no OS title bar; drag by the top bar
+        alwaysOnTop: true, // floats over the meeting window
         hasShadow: false,
         webPreferences: {
-            // WARNING: These settings pose security risks in production
-            // Consider using contextBridge and preload scripts for better security
-            // For this POC/overlay use case, simplicity is prioritized
-            nodeIntegration: true,
-            contextIsolation: false,
+            // the chat page needs no Node access, so keep the renderer sandboxed
+            nodeIntegration: false,
+            contextIsolation: true,
+            sandbox: true,
         },
     });
 
-    // Make window click-through so you can still click Zoom buttons behind it
-    // Toggle this with a hotkey in real app if you need to interact
+    // Make the window click-through so you can still click buttons behind it:
     // win.setIgnoreMouseEvents(true, { forward: true });
 
-    win.loadURL('http://localhost:3000'); // Load React App
+    win.loadFile(path.join(__dirname, 'frontend', 'index.html'));
 }
 
 app.whenReady().then(createWindow);
+
+app.on('window-all-closed', () => {
+    if (process.platform !== 'darwin') app.quit();
+});
+
+app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+});

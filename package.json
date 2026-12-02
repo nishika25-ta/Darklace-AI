@@ -1,0 +1,15 @@
+{
+  "name": "darklace-ai",
+  "version": "1.1.0",
+  "description": "Real-time meeting assistant: a chat overlay that hears the question and answers in two sentences.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "web": "python -m http.server 3000 --directory frontend"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darklace</title>
+    <meta name="description" content="Darklace: a real-time assistant that hears the question and answers in two sentences.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ws://localhost:8000; img-src 'self' data:; style-src 'self'; script-src 'self'">
+    <link rel="icon" href="logo-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Conversations">
+            <div class="sidebar__top">
+                <a class="brand" href="#" aria-label="Darklace">
+                    <img src="logo-mark.svg" width="24" height="24" alt="">
+                    <span>Darklace</span>
+                </a>
+                <button class="icon-btn sidebar__close" type="button" id="closeSidebarBtn" aria-label="Close sidebar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                </button>
+            </div>
+            <button class="new-chat" type="button" id="newChatBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                New chat
+            </button>
+            <p class="sidebar__label" id="chatsLabel">Recent</p>
+            <ol class="chats" id="chatList" aria-labelledby="chatsLabel"></ol>
+            <p class="chats__empty" id="chatsEmpty">Your conversations stay on this device.</p>
+            <div class="sidebar__foot">
+                <span class="conn" id="connStatus" data-state="connecting">Connecting to server</span>
+            </div>
+        </aside>
+        <div class="scrim" id="scrim" hidden></div>
+
+        <!-- Main -->
+        <main class="main" id="main">
+            <header class="topbar">
+                <button class="icon-btn" type="button" id="openSidebarBtn" aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                </button>
+                <h1 class="topbar__title" id="chatTitle">New chat</h1>
+                <span class="status" id="statusPill" data-state="ready" role="status">Ready</span>
+                <button class="icon-btn window-only" type="button" id="closeWindowBtn" aria-label="Close Darklace">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </header>
+
+            <section class="thread" id="thread" aria-live="polite" aria-label="Conversation">
+                <div class="welcome" id="welcome">
+                    <img class="welcome__mark" src="logo-mark.svg" width="44" height="44" alt="">
+                    <h2 class="welcome__head">What are we answering?</h2>
+                    <p class="welcome__body">Type a question, or go live and Darklace answers what it hears in two sentences.</p>
+                    <div class="starters" id="starters">
+                        <button type="button" class="starter">Answer “Tell me about yourself” for a backend role</button>
+                        <button type="button" class="starter">Explain REST vs GraphQL in two lines</button>
+                        <button type="button" class="starter">How do I handle the salary question?</button>
+                        <button type="button" class="starter">Give me a sharp question to close an interview</button>
+                    </div>
+                </div>
+                <ol class="messages" id="messages"></ol>
+            </section>
+
+            <footer class="composer-wrap">
+                <form class="composer" id="composer" novalidate>
+                    <label class="visually-hidden" for="promptInput">Message Darklace</label>
+                    <textarea id="promptInput" name="prompt" rows="1" placeholder="Message Darklace" autocomplete="off" spellcheck="true"></textarea>
+                    <div class="composer__bar">
+                        <button class="live-btn" type="button" id="liveBtn" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                            <span id="liveLabel">Go live</span>
+                        </button>
+                        <span class="composer__hint" id="composerHint"></span>
+                        <button class="send-btn" type="submit" id="sendBtn" aria-label="Send message" disabled>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+                        </button>
+                    </div>
+                </form>
+                <p class="footnote">Darklace keeps answers short. Live mode listens through your default microphone.</p>
+            </footer>
+        </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+        <span id="toastText"></span>
+        <button type="button" class="toast__action" id="toastAction" hidden>Undo</button>
+    </div>
+
+    <script src="markdown.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

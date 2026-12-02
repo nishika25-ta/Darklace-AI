@@ -1,21 +1,22 @@
 # Darklace AI Assistant
 
-A sleek, real-time AI meeting assistant with a cyberpunk-inspired overlay UI. Type prompts or use voice input to get instant AI responses.
+A real-time AI meeting assistant. It hears the question and answers in two sentences, in a chat window that floats above your other windows. Type a prompt or let live mode listen through your microphone.
 
 ![Darklace Screenshot](docs/screenshot.png)
 
 ## Features
 
-- 🎨 **Premium Cyberpunk UI** - Glassmorphism, animated gradients, typing effects
-- ⌨️ **Text Input** - Type prompts and get instant AI responses
-- 🎤 **Voice Input** - Click "Go Live" to use voice commands (microphone)
-- 🤖 **AI Powered** - Uses Groq's Llama 3.3 for fast, intelligent responses
-- 🖥️ **Overlay Mode** - Floats above other windows
+- **Chat interface** - Replies stream in with markdown and code blocks, with Copy and Retry
+- **Live mode** - Listens through your microphone and shows each question it heard
+- **Conversation history** - New chat, and recent chats saved on your device
+- **Short answers** - Two sentences, so you can read them during a meeting
+- **Overlay** - The window stays on top of other windows
+- **Fast** - Groq's Llama 3.3
 
 ## Tech Stack
 
 - **Backend**: Python, WebSockets, SpeechRecognition
-- **Frontend**: React, Framer Motion, TailwindCSS
+- **Frontend**: HTML, CSS and JavaScript chat interface (no build step), conversations saved locally
 - **Desktop**: Electron
 - **AI**: Groq API (Llama 3.3)
 
@@ -56,10 +57,10 @@ cp .env.example .env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-### 3. Setup Frontend
+### 3. Install Electron
 
 ```bash
-cd frontend
+# From project root
 npm install
 ```
 
@@ -71,43 +72,40 @@ npm install
 python server.py
 ```
 
-**Terminal 2 - Frontend:**
+**Terminal 2 - Overlay window:**
 ```bash
-cd frontend
 npm start
 ```
 
-**Terminal 3 - Electron Overlay:**
-```bash
-cd frontend
-npx electron ../main.js
-```
+Or open the chat in a browser instead of the overlay with `npm run web`, then visit http://localhost:3000.
 
 ## Usage
 
 ### Text Input
-1. Type your question in the input box
+1. Type your question in the message box
 2. Press Enter
-3. Watch the AI respond with a typing animation
+3. The answer streams in; use **Copy** or **Retry** under it
 
 ### Voice Input
-1. Click the **"🎤 Go Live"** button
-2. Speak into your microphone
-3. The AI will transcribe and respond
+1. Press the microphone button in the message box (it turns to **Listening**)
+2. Speak, or let the meeting play
+3. Each question appears as **Heard**, followed by the answer. Press the button again to stop
 
 ## Project Structure
 
 ```
 darklace/
 ├── server.py          # Python WebSocket server + AI logic
-├── main.js            # Electron main process
+├── main.js            # Electron main process (loads frontend/index.html)
+├── package.json       # npm start (overlay) and npm run web (browser)
 ├── requirements.txt   # Python dependencies
 ├── .env.example       # Environment template
 ├── frontend/
-│   ├── src/
-│   │   ├── App.js     # Main React component
-│   │   └── index.css  # Styling
-│   └── package.json
+│   ├── index.html     # Chat layout
+│   ├── styles.css     # Light and dark themes
+│   ├── app.js         # Conversations, streaming, live mode
+│   ├── markdown.js    # Safe markdown for replies
+│   └── logo-mark.svg
 └── README.md
 ```
 

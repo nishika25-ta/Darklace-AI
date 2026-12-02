@@ -28,6 +28,25 @@ Style: Casual, confident, concise (max 2 sentences), and extremely smart.
 Do not be robotic. Act like a genius friend whispering the answer.
 """
 
+MODEL = "llama-3.3-70b-versatile"
+MAX_HISTORY = 20  # past messages sent to the model with each turn
+MAX_MESSAGE_CHARS = 8000
+
+
+def clean_history(raw):
+    """Keep only well-formed user/assistant turns from a client-supplied history."""
+    if not isinstance(raw, list):
+        return []
+    turns = []
+    for item in raw[-MAX_HISTORY:]:
+        if not isinstance(item, dict):
+            continue
+        role, content = item.get("role"), item.get("content")
+        if role in ("user", "assistant") and isinstance(content, str) and content.strip():
+            turns.append({"role": role, "content": content[:MAX_MESSAGE_CHARS]})
+    return turns
+
+
 class DarklaceServer:
     def __init__(self):
         self.frontend_ws = None
@@ -35,6 +54,7 @@ class DarklaceServer:
         self.recognizer = sr.Recognizer()
         self.listen_thread = None
         self.loop = None
+        self.history = []  # the open conversation, used for voice turns
 
     async def broadcast(self, msg_type, content):
         if self.frontend_ws:
@@ -51,21 +71,28 @@ class DarklaceServer:
                 self.loop
             )
 
-    async def get_groq_response(self, text):
+    async def get_groq_response(self, text, history=None):
+        """Stream a reply to `text`, then send `done` (or `error`) so the client can close the turn."""
+        past = self.history if history is None else history
+        reply = []
         try:
             chat = groq_client.chat.completions.create(
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": text}
-                ],
-                model="llama-3.3-70b-versatile",
+                messages=[{"role": "system", "content": SYSTEM_PROMPT}, *past[-MAX_HISTORY:], {"role": "user", "content": text}],
+                model=MODEL,
                 stream=True,
             )
             for chunk in chat:
-                if chunk.choices[0].delta.content:
-                    await self.broadcast("token", chunk.choices[0].delta.content)
+                token = chunk.choices[0].delta.content
+                if token:
+                    reply.append(token)
+                    await self.broadcast("token", token)
+            self.history = [*past, {"role": "user", "content": text}, {"role": "assistant", "content": "".join(reply)}][-MAX_HISTORY:]
+            await self.broadcast("done", "")
         except Exception as e:
             print(f"❌ Groq Error: {e}")
+            await self.broadcast("error", f"The model did not answer: {e}")
+        finally:
+            await self.broadcast("status", "listening" if self.is_listening else "ready")
 
     def listen_loop(self):
         """Background thread for audio listening"""
@@ -92,6 +119,7 @@ class DarklaceServer:
                     
                     if text:
                         print(f"📝 Heard: {text}")
+                        self.broadcast_sync("transcript", text)
                         # Send to Groq
                         if self.loop:
                             asyncio.run_coroutine_threadsafe(
@@ -132,9 +160,17 @@ class DarklaceServer:
                     
                     if msg_type == "prompt":
                         prompt = data.get("content")
+                        if not isinstance(prompt, str) or not prompt.strip():
+                            await self.broadcast("error", "Empty prompt.")
+                            continue
+                        prompt = prompt.strip()[:MAX_MESSAGE_CHARS]
                         print(f"⌨️ Prompt: {prompt}")
                         await self.broadcast("status", "processing")
-                        await self.get_groq_response(prompt)
+                        await self.get_groq_response(prompt, clean_history(data.get("history")))
+
+                    elif msg_type == "context":
+                        # the client switched or cleared conversations; voice turns continue this one
+                        self.history = clean_history(data.get("history"))
                         
                     elif msg_type == "start_listening":
                         print("🎤 Live Mode: ON")
