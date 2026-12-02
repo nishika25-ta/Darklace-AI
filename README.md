@@ -1,144 +1,129 @@
 # Darklace AI Assistant
 
-A real-time AI meeting assistant. It hears the question and answers in two sentences, in a chat window that floats above your other windows. Type a prompt or let live mode listen through your microphone.
+A real-time AI meeting assistant. It hears the question and answers in two sentences, in a chat
+window that floats above your other windows. Type a prompt, or let live mode listen through your
+microphone.
 
-![Darklace Screenshot](docs/screenshot.png)
+![Darklace chat: a typed prompt with a code answer, and a question heard in live mode](docs/screenshot.png)
 
 ## Features
 
-- **Chat interface** - Replies stream in with markdown and code blocks, with Copy and Retry
-- **Live mode** - Listens through your microphone and shows each question it heard
-- **Conversation history** - New chat, and recent chats saved on your device
-- **Short answers** - Two sentences, so you can read them during a meeting
-- **Overlay** - The window stays on top of other windows
-- **Fast** - Groq's Llama 3.3
+- **Chat interface:** replies stream in with markdown and code blocks, with Copy and Retry.
+- **Live mode:** listens through your microphone and shows each question it heard, then the answer.
+- **Conversation history:** start a new chat any time; recent chats are saved on your device.
+- **Short answers:** two sentences at most, so you can read them during a meeting.
+- **Overlay:** the window sits on the right of the screen and stays on top of other windows.
+- **Fast:** Llama 3.3 70B on Groq.
+- **Reconnects by itself** when the server restarts.
 
-## Tech Stack
+## Tech stack
 
-- **Backend**: Python, WebSockets, SpeechRecognition
-- **Frontend**: HTML, CSS and JavaScript chat interface (no build step), conversations saved locally
-- **Desktop**: Electron
-- **AI**: Groq API (Llama 3.3)
+- **Backend:** Python, WebSockets, SpeechRecognition, Groq API
+- **Frontend:** HTML, CSS and JavaScript, no build step
+- **Desktop:** Electron
 
-## Prerequisites
+## Requirements
 
 - Python 3.11+
 - Node.js 18+
-- Groq API Key ([Get one free](https://console.groq.com))
+- A Groq API key ([free at console.groq.com](https://console.groq.com))
+- A microphone for live mode
 
-## Quick Start
+## Quick start
 
-### 1. Clone & Setup
+### 1. Clone and install
 
 ```bash
-git clone https://github.com/yourusername/darklace.git
-cd darklace
+git clone https://github.com/nishika25-ta/Darklace-AI.git
+cd Darklace-AI
 
-# Create Python virtual environment
 python -m venv .venv
+.\.venv\Scripts\activate       # Windows
+source .venv/bin/activate      # macOS / Linux
 
-# Activate it
-# Windows:
-.\.venv\Scripts\activate
-# Mac/Linux:
-source .venv/bin/activate
-
-# Install Python dependencies
 pip install -r requirements.txt
-```
-
-### 2. Configure Environment
-
-```bash
-# Copy example env file
-cp .env.example .env
-
-# Edit .env and add your API key
-GROQ_API_KEY=your_groq_api_key_here
-```
-
-### 3. Install Electron
-
-```bash
-# From project root
 npm install
 ```
 
-### 4. Run the App
+### 2. Add your API key
 
-**Terminal 1 - Backend:**
-```bash
-# From project root, with venv activated
-python server.py
+Copy `.env.example` to `.env` and put your key in it:
+
+```
+GROQ_API_KEY=your_groq_api_key_here
 ```
 
-**Terminal 2 - Overlay window:**
+### 3. Run
+
 ```bash
+# Terminal 1: the server (ws://localhost:8000)
+python server.py
+
+# Terminal 2: the overlay window
 npm start
 ```
 
-Or open the chat in a browser instead of the overlay with `npm run web`, then visit http://localhost:3000.
+To use the chat in a browser instead, run `npm run web` and open http://localhost:3000.
 
 ## Usage
 
-### Text Input
-1. Type your question in the message box
-2. Press Enter
-3. The answer streams in; use **Copy** or **Retry** under it
+**Typing**
+1. Type your question in the message box and press Enter.
+2. The answer streams in. Use **Copy** or **Retry** under it.
 
-### Voice Input
-1. Press the microphone button in the message box (it turns to **Listening**)
-2. Speak, or let the meeting play
-3. Each question appears as **Heard**, followed by the answer. Press the button again to stop
+**Live mode**
+1. Press the microphone button in the message box. It turns to **Listening**.
+2. Speak, or let the meeting play.
+3. Each question appears as **Heard**, followed by the answer. Press the button again to stop.
 
-## Project Structure
+## Project structure
 
 ```
-darklace/
-├── server.py          # Python WebSocket server + AI logic
-├── main.js            # Electron main process (loads frontend/index.html)
-├── package.json       # npm start (overlay) and npm run web (browser)
-├── requirements.txt   # Python dependencies
-├── .env.example       # Environment template
+Darklace-AI/
+├── server.py              # WebSocket server: Groq answers and live speech recognition
+├── main.js                # Electron window (always on top, loads frontend/index.html)
+├── package.json           # npm start (overlay) and npm run web (browser)
+├── requirements.txt       # Python packages
+├── .env.example           # Template for your API key
 ├── frontend/
-│   ├── index.html     # Chat layout
-│   ├── styles.css     # Light and dark themes
-│   ├── app.js         # Conversations, streaming, live mode
-│   ├── markdown.js    # Safe markdown for replies
+│   ├── index.html         # Chat layout
+│   ├── styles.css         # Dark and light themes
+│   ├── app.js             # Conversations, streaming, live mode, reconnecting
+│   ├── markdown.js        # Safe markdown for replies
 │   └── logo-mark.svg
-└── README.md
+├── list_audio_devices.py  # Lists your microphones (see Troubleshooting)
+├── backend.py             # Earlier version that used Deepgram for speech; not used by the app
+└── docs/screenshot.png
 ```
 
 ## Configuration
 
-### Environment Variables
-
 | Variable | Description | Required |
-|----------|-------------|----------|
+|---|---|---|
 | `GROQ_API_KEY` | Your Groq API key | Yes |
 
 ## Troubleshooting
 
-### "Disconnected" Status
-- Ensure `server.py` is running
-- Restart the Electron app
+**"Server offline, retrying"**
+- Start `python server.py`. The window reconnects by itself once it is running.
 
-### Voice Not Working
-- Check microphone permissions
-- Ensure no other app is using the microphone
+**Live mode does not hear anything**
+- Live mode uses your default microphone. Run `python list_audio_devices.py` to see your
+  microphones, then set the one you want as the default input in your system sound settings.
+- Check that the app may use the microphone, and that no other app is holding it.
 
-### AI Not Responding
-- Verify your `GROQ_API_KEY` is valid
-- Check the server terminal for errors
+**No answers**
+- Check that `GROQ_API_KEY` in `.env` is valid.
+- Look at the server terminal for errors.
 
 ## Contributing
 
-Pull requests welcome! Please open an issue first to discuss changes.
+Pull requests are welcome. Please open an issue first to discuss bigger changes.
 
 ## License
 
-MIT License - See [LICENSE](LICENSE) for details.
+MIT. See [LICENSE](LICENSE).
 
 ---
 
-Built with ❤️ by [Your Name]
+Built by [Valentine Agam](https://www.valeport.space).
